@@ -35,7 +35,7 @@ import '@fontsource/dm-sans/latin-700.css'
 import '@fontsource/lora/latin-500.css'
 import '@fontsource/lora/latin-600.css'
 import './style.css'
-import { brand, online, repo } from './brand'
+import { brand, online, repo, projectExtension } from './brand'
 import {
   initialize,
   list as library,
@@ -212,7 +212,7 @@ function Home() {
             hidden
             ref={input}
             type="file"
-            accept=".loomly,application/json"
+            accept={projectExtension}
             onChange={(e) => {
               load(e.target.files?.[0])
               e.target.value = ''
@@ -390,7 +390,7 @@ function Home() {
                       }}
                     >
                       <Download />
-                      {online ? 'Download project' : 'Download .loomly'}
+                      {online ? 'Download project' : 'Download ' + projectExtension}
                     </button>
                     <button className="danger" onClick={() => act('delete', p)}>
                       <Trash2 />
@@ -417,7 +417,7 @@ function Home() {
                 ? 'Try another name.'
                 : tab === 'Favorites'
                   ? 'Tap the heart on a pattern to save it here.'
-                  : 'Create a pattern or import a .loomly file.'}
+                  : 'Create a pattern or import a ' + projectExtension + ' file.'}
             </p>
           </div>
         )}
@@ -501,7 +501,7 @@ function Home() {
       {modal === 'invalid' && (
         <Modal title="Couldn’t open this file" close={close}>
           <p>
-            Choose a valid .loomly project up to 112 MB
+            Choose a valid {projectExtension} project up to 112 MB
             {online ? ' or an unmodified backup ZIP up to 160 MB' : ''}. PDFs are for printing.
           </p>
         </Modal>
@@ -525,9 +525,9 @@ function Home() {
             private browsing can erase your work.
           </p>
           <p>
-            Choose <b>{online ? 'Download project' : 'Download .loomly'}</b> from a pattern’s menu or
-            next to Save to keep an editable backup. Use Import project to open a copy on another
-            device.
+            Choose <b>{online ? 'Download project' : 'Download ' + projectExtension}</b> from a
+            pattern’s menu or next to Save to keep an editable backup. Use Import project to open a copy
+            on another device.
           </p>
           {modal === 'help' && (
             <>

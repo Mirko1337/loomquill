@@ -1,3 +1,4 @@
+import { shortcutKey } from './brand'
 import { preferences } from './preferences'
 import { useState, useSyncExternalStore, type KeyboardEvent as KeyEvent } from 'react'
 import { RotateCcw } from 'lucide-react'
@@ -59,10 +60,9 @@ export const validKeys = (v: Record<string, unknown>) =>
       !/[\x00-\x1f]/.test(s),
   )
 const actions = Object.keys(defaults)
-const storageKey = 'loomly.shortcuts.v1'
 function read(): Keys {
   try {
-    const saved = JSON.parse(preferences.getItem(storageKey) || '{}')
+    const saved = JSON.parse(preferences.getItem(shortcutKey) || '{}')
     const result = { ...defaults }
     for (const action of actions) {
       const key = saved?.[action]
@@ -151,7 +151,7 @@ export function Shortcuts() {
   function save(next: Keys) {
     current = next
     try {
-      preferences.setItem(storageKey, JSON.stringify(next))
+      preferences.setItem(shortcutKey, JSON.stringify(next))
       setTemporary(false)
     } catch {
       setTemporary(true)

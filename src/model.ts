@@ -1,3 +1,4 @@
+import { projectExtension, projectFormat } from './brand'
 import { preferences } from './preferences'
 import { checkImage } from './images'
 export type Gauge = { x: number; y: number; measured?: boolean }
@@ -186,12 +187,15 @@ export function download(blob: Blob, name: string) {
   a.remove()
   setTimeout(() => URL.revokeObjectURL(a.href), 60000)
 }
+export function serializeProject(project: Pattern) {
+  return JSON.stringify({ format: projectFormat, version: 1, project })
+}
 export function backup(p: Pattern) {
   download(
-    new Blob([JSON.stringify({ format: 'loomly', version: 1, project: p })], {
+    new Blob([serializeProject(p)], {
       type: 'application/json',
     }),
-    p.name + '.loomly',
+    p.name + projectExtension,
   )
 }
 export function readProject(text: string): Pattern {
@@ -244,7 +248,7 @@ export function readProject(text: string): Pattern {
   )
     fail()
   if (
-    format !== 'loomly' ||
+    format !== projectFormat ||
     version !== 1 ||
     !p ||
     !positive(p.w) ||

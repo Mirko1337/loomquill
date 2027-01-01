@@ -2,7 +2,7 @@ node_modules/
 dist/
 release/
 *.log
-*.loomly
+*.loomquill
 *.pdf
 *.zip
 .env*

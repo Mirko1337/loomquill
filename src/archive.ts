@@ -1,6 +1,6 @@
 import { zipSync, strToU8 } from 'fflate'
-import { download, readProject, defaults, type Pattern } from './model'
-import { brand } from './brand'
+import { download, readProject, serializeProject, defaults, type Pattern } from './model'
+import { brand, projectExtension, shortcutKey } from './brand'
 import { preferences, settings } from './preferences'
 import { validKeys } from './shortcuts'
 import type { Bundle } from './storage'
@@ -23,7 +23,7 @@ function validatePrefs(prefs: Record<string, string>) {
     if (typeof text !== 'string' || text.length > 10000) throw Error()
     if (key === 'reminders' && ['yes', 'no'].includes(text)) continue
     const obj = JSON.parse(text)
-    if (key === 'loomly.shortcuts.v1' && validKeys(obj)) continue
+    if (key === shortcutKey && validKeys(obj)) continue
     if (
       key.startsWith('pitch:') &&
       Object.hasOwn(defaults, key.slice(6)) &&
@@ -41,9 +41,7 @@ export function archive(items: Pattern[]) {
   if (items.length >= maxFiles) throw Error()
   const prefs = validatePrefs(
     Object.fromEntries(
-      [...settings].filter(
-        ([k]) => k.startsWith('pitch:') || k === 'loomly.shortcuts.v1' || k === 'reminders',
-      ),
+      [...settings].filter(([k]) => k.startsWith('pitch:') || k === shortcutKey || k === 'reminders'),
     ),
   )
   const files: Record<string, Uint8Array> = {
@@ -51,12 +49,12 @@ export function archive(items: Pattern[]) {
   }
   let size = files['backup.json'].length
   for (const [i, p] of items.entries()) {
-    const json = JSON.stringify({ format: 'loomly', version: 1, project: p })
+    const json = serializeProject(p)
     readProject(json)
     const data = strToU8(json)
     size += data.length
     if (size > limit - 100000) throw Error()
-    files['project-' + i + '.loomly'] = data
+    files['project-' + i + projectExtension] = data
   }
   return zipSync(files, { level: 0 })
 }
@@ -103,7 +101,7 @@ export function unpack(bytes: Uint8Array): Bundle {
   const ids = new Set<string>()
   let prefs: Record<string, string> | undefined
   for (let i = 0; i < count; i++) {
-    const path = i === 0 ? 'backup.json' : 'project-' + (i - 1) + '.loomly'
+    const path = i === 0 ? 'backup.json' : 'project-' + (i - 1) + projectExtension
     const length = d(offset + 18),
       start = offset + 30 + path.length
     if (
@@ -149,6 +147,7 @@ export function unpack(bytes: Uint8Array): Bundle {
   return { projects, prefs }
 }
 export async function readBundle(file: File, zip: boolean) {
+  if (!zip && !file.name.toLowerCase().endsWith(projectExtension)) throw Error()
   if (file.size > (zip ? limit : 112000000)) throw Error()
   const bytes = new Uint8Array(await file.arrayBuffer())
   const result = zip ? unpack(bytes) : { projects: [readProject(decoder.decode(bytes))] }

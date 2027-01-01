@@ -1,5 +1,6 @@
 import { test, after } from 'node:test'
 import assert from 'node:assert/strict'
+import { unzipSync, strFromU8 } from 'fflate'
 import { createServer } from 'vite'
 const server = await createServer({
   configFile: false,
@@ -8,16 +9,35 @@ const server = await createServer({
   optimizeDeps: { noDiscovery: true },
 })
 after(() => server.close())
-const { fresh, readProject, stats, defaults, resize, flood } =
-  await server.ssrLoadModule('/src/model.ts')
-const { unpack, archive } = await server.ssrLoadModule('/src/archive.ts')
+const {
+  fresh,
+  serializeProject: serialize,
+  readProject,
+  stats,
+  defaults,
+  resize,
+  flood,
+} = await server.ssrLoadModule('/src/model.ts')
+const { unpack, archive, readBundle } = await server.ssrLoadModule('/src/archive.ts')
 const sample = () => {
   const p = fresh()
   p.name = 'Grid test'
   p.cells[0] = p.palette[0].id
   return p
 }
-const serialize = (p) => JSON.stringify({ format: 'loomly', version: 1, project: p })
+test('standalone files and ZIP entries use the same LoomQuill format', async () => {
+  const p = sample()
+  const data = serialize(p)
+  assert.equal(JSON.parse(data).format, 'loomquill')
+  const bundle = await readBundle(new File([data], 'test.loomquill'), false)
+  assert.deepEqual(bundle.projects, [p])
+  await assert.rejects(readBundle(new File([data], 'test.json'), false))
+  const foreign = JSON.stringify({ format: 'other', version: 1, project: p })
+  await assert.rejects(readBundle(new File([foreign], 'test.loomquill'), false))
+  const entries = unzipSync(archive([p]))
+  assert.deepEqual(Object.keys(entries), ['backup.json', 'project-0.loomquill'])
+  assert.equal(strFromU8(entries['project-0.loomquill']), data)
+})
 test('project round trip preserves blanks, colors and all sizes', () => {
   for (const [size, gauge] of Object.entries(defaults)) {
     const p = { ...sample(), size, gauge }

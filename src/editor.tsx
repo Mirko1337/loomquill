@@ -1,4 +1,4 @@
-import { online } from './brand'
+import { online, projectExtension } from './brand'
 import { memoryOnly, notify } from './preferences'
 import { write, list, Conflict, conflictText } from './storage'
 import { downloadAll } from './archive'
@@ -402,7 +402,7 @@ export function Editor({
                 }}
               >
                 <Download />
-                {online ? 'Download project' : 'Download .loomly'}
+                {online ? 'Download project' : 'Download ' + projectExtension}
               </button>
               {online && (
                 <button

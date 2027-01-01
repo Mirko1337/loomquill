@@ -1,8 +1,8 @@
 import Dexie, { type Table } from 'dexie'
-import { brand, online } from './brand'
+import { brand, online, shortcutKey } from './brand'
 import { uid, copyProject, type Pattern } from './model'
 import { memoryOnly, fallback, settings, events, notify, preferences } from './preferences'
-import { loadKeys } from './shortcuts'
+import { loadKeys, validKeys } from './shortcuts'
 
 type Row = {
   id: string
@@ -14,7 +14,7 @@ type Row = {
   deleted: number
 }
 export type Version = { id: string; project: string; time: number; p: Pattern }
-const local = new Dexie('Loomly') as Dexie & { patterns: Table<Pattern, string> }
+const local = new Dexie(brand + '.portable.editor') as Dexie & { patterns: Table<Pattern, string> }
 local.version(1).stores({ patterns: 'id,edited', flags: 'key' })
 const db = new Dexie(brand + '.pages.editor') as Dexie & {
   projects: Table<Row, string>
@@ -49,6 +49,27 @@ function toPattern(row: Row) {
   return row.p
 }
 const cutoff = () => Date.now() - 30 * day
+async function loadSettings() {
+  const entries = await db.settings.toArray()
+  for (const { key, value } of entries) settings.set(key, value)
+  if (settings.has(shortcutKey)) return
+  const previous = entries.find(({ key }) => key.endsWith('.shortcuts.v1'))
+  if (!previous) return
+  try {
+    if (!validKeys(JSON.parse(previous.value))) return
+    const value = await db.transaction('rw', db.settings, async () => {
+      const saved = await db.settings.get(shortcutKey)
+      if (saved) return saved.value
+      await db.settings.put({ key: shortcutKey, value: previous.value })
+      await db.settings.delete(previous.key)
+      return previous.value
+    })
+    settings.set(shortcutKey, value)
+    settings.delete(previous.key)
+  } catch {
+    notify('Unable to transfer your shortcuts. Check your keyboard settings.')
+  }
+}
 export async function initialize() {
   if (!online) {
     await local.open()
@@ -56,7 +77,7 @@ export async function initialize() {
   }
   try {
     await db.open()
-    for (const x of await db.settings.toArray()) settings.set(x.key, x.value)
+    await loadSettings()
     loadKeys()
     await purge(false)
     if (settings.get('reminders') === 'yes') markDay()

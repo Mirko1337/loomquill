@@ -12,7 +12,7 @@ Create patterns, customize color palettes, estimate finished dimensions and expo
 - PRECIOSA Czech Rocailles sizes 1/0 through 15/0
 - Custom palettes, tapered ends and blank bead positions
 - Finished size estimates and printable PDF charts
-- Editable .loomly projects and local storage
+- Editable .loomquill projects and local storage
 
 ## Online version
 
@@ -20,7 +20,9 @@ Projects are saved in this browser on this device. Use Storage and backups to do
 
 ## Local version
 
-Extract the portable ZIP and open LoomQuill.html in a regular browser. No installation or internet connection is required. Transfer editable projects using Download .loomly and Import project.
+Extract the portable ZIP and open LoomQuill.html in a regular browser. No installation or internet connection is required. Transfer editable projects using **Download .loomquill** and **Import project**.
+
+Version 2 uses the .loomquill format in both editions and in ZIP backups. Projects saved in the online library remain available. Download fresh copies from the updated site. The portable edition uses a new library. Keep version 1 for its local projects, older downloads and backups.
 
 ## Development
 

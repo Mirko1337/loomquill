@@ -67,4 +67,4 @@ jobs:
           gh run download "$GITHUB_RUN_ID" --name portable --dir release
           cd release
           sha256sum --check SHA256SUMS.txt
-          gh release create "$GITHUB_REF_NAME" --verify-tag --latest --title "LoomQuill ${GITHUB_REF_NAME#v}" --notes "Portable bead loom pattern editor with custom palettes, editable projects, printable PDF charts and offline use. Extract the ZIP and open LoomQuill.html." LoomQuill-*-portable.zip SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" --verify-tag --latest --title "LoomQuill ${GITHUB_REF_NAME#v}" --notes "Extract the ZIP and open LoomQuill.html offline. Both editions use .loomquill project files. Version 2 starts a new portable library. Keep version 1 for older files and backups. Online projects remain in your browser and can be downloaded again." LoomQuill-*-portable.zip SHA256SUMS.txt
