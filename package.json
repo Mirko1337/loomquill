@@ -16,7 +16,7 @@
     "@fontsource/lora": "^6.0.0",
     "dexie": "^4.4.7",
     "jspdf": "^4.2.1",
-    "lucide-react": "0.545.0",
+    "lucide-react": "1.96.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "fflate": "0.8.4"
