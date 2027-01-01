@@ -1,9 +1,21 @@
-# LoomQuill license
+MIT License
 
-Copyright in the original application code and original assets is reserved by the respective rights holders. All rights reserved except as stated below.
+Copyright (c) 2027 Mirko1337
 
-You may download, install, run and keep backup copies of the distributed application free of charge for your own beadwork. You may build the source for that use. You may use your original designs, charts and finished jewelry commercially. No ownership of your designs is claimed.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-This permission does not grant general rights to redistribute, sublicense or commercially exploit the software. Rights provided by applicable law and GitHub's terms for public repositories remain unaffected.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-Third-party software, fonts and icons retain their own licenses. See src/notices.txt in the repository or Third-party notices in the application. The embedded Liberation Sans fonts are distributed under the SIL Open Font License 1.1.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

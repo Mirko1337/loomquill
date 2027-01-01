@@ -179,7 +179,7 @@ export function Legal() {
       {[
         ['Privacy', privacy],
         ['Terms of use', terms],
-        ['License', license],
+        ['MIT License', license],
         ['Third-party notices', notices],
       ].map(([label, body]) => (
         <details key={label}>

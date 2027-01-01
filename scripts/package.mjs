@@ -10,7 +10,7 @@ const files = {
   'Start here.txt': strToU8(
     'LoomQuill ' +
       version +
-      '\r\n\r\nExtract this ZIP. Open LoomQuill.html in a regular browser window. No installer, server or internet connection is needed.\r\n\r\nUse the same file location and browser profile each time. Download editable .loomquill projects from the Save menu before moving, updating or clearing browser data. Import project opens these files in either edition. PDFs are for printing.\r\n',
+      '\r\n\r\nExtract this ZIP. Open LoomQuill.html in a regular browser window. No installer, server or internet connection is needed.\r\n\r\nLoomQuill is free and open source under the MIT License. See License.txt, Terms.txt and Third-party notices.txt.\r\n\r\nUse the same file location and browser profile each time. Download editable .loomquill projects from the Save menu before moving, updating or clearing browser data. Import project opens these files in either edition. PDFs are for printing.\r\n',
   ),
   'License.txt': readFileSync('LICENSE.md'),
   'Terms.txt': readFileSync('TERMS.md'),

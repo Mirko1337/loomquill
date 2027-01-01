@@ -44,4 +44,8 @@ The editor keeps designs on your device and uses no analytics or advertising. Se
 
 ## License
 
-Use the application free of charge for your own beadwork. Rights to the original software are reserved. You retain your designs. See the [license](LICENSE.md) and [third-party notices](src/notices.txt).
+LoomQuill is free and open source. You can use, share, promote, modify and redistribute it for personal, educational or commercial purposes under the [MIT License](LICENSE.md). If you distribute copies or substantial portions of the software, include the copyright and license notices.
+
+Your original designs belong to you. You can share, publish or sell your original patterns, charts and finished jewelry without paying royalties to LoomQuill or giving LoomQuill credit.
+
+Third-party libraries, fonts and icons retain their own licenses. See the [third-party notices](src/notices.txt).

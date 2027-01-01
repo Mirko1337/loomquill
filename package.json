@@ -29,7 +29,7 @@
     "vite": "^7.3.8",
     "vite-plugin-singlefile": "^2.3.4"
   },
-  "version": "2.0.0",
-  "license": "SEE LICENSE IN LICENSE.md",
+  "version": "2.0.1",
+  "license": "MIT",
   "packageManager": "pnpm@11.25.0"
 }
