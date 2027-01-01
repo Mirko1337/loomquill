@@ -1,0 +1,12 @@
+node_modules/
+dist/
+release/
+*.log
+*.loomly
+*.pdf
+*.zip
+.env*
+.DS_Store
+.vscode/
+.idea/
+coverage/
